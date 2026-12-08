@@ -239,6 +239,7 @@ def main() -> None:
     except RuntimeError as e:
         print(f"Error: Could not open snapshot file: {e}", file=sys.stderr)
         sys.exit(1)
+        # pyrefly: ignore [unreachable]
         raise  # Unreachable, but helps type checker know this branch never continues
 
     error = reader.get_last_error()
