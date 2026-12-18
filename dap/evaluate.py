@@ -474,6 +474,7 @@ def _eval_call(node: ast.Call, locals_: dict[str, Any]) -> Any:
     kwargs = {kw.arg: _eval_node(kw.value, locals_) for kw in node.keywords}
 
     try:
+        # pyrefly: ignore [bad-unpacking]
         return callable_(*args, **kwargs)
     except EvaluateError:
         raise
