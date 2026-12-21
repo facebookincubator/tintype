@@ -8,6 +8,7 @@
 import json
 import os
 import tempfile
+import threading
 import unittest
 
 import tintype
@@ -474,7 +475,6 @@ class SnapshotThreadNameTest(unittest.TestCase):
 
     def test_take_snapshot_from_worker_thread(self) -> None:
         """take_snapshot() called from a named worker thread should capture that name."""
-        import threading
 
         with tempfile.TemporaryDirectory() as tmpdir:
             path = os.path.join(tmpdir, "worker_thread_test.pytb")
