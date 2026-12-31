@@ -106,7 +106,7 @@ with tintype.sampling(
 ```python
 import tintype
 
-# One-liner: capture a snapshot on any unhandled exception
+# One-liner: capture a snapshot on unhandled exceptions in the main thread
 tintype.install_exception_hook(path="/tmp/crash.pytb")
 ```
 
@@ -120,6 +120,12 @@ def on_snapshot(path: str) -> None:
 
 tintype.install_exception_hook(callback=on_snapshot)
 ```
+
+The hook is installed as `sys.excepthook`, so it runs for uncaught exceptions in
+the main thread. Python does not call `sys.excepthook` for `SystemExit`.
+Uncaught exceptions in threads started with `threading` go to
+`threading.excepthook`, whose default does not call `sys.excepthook`, so the
+hook does not see them unless your own `threading.excepthook` forwards them.
 
 ## VS Code extension
 
